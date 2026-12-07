@@ -101,7 +101,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Additional Polish & Core Strengthening
+## Validation and Data Integrity
 
 - **Server Input Boundary Validations**: Implemented strict validation for text field length caps (100 chars), contact format validation (email and 7–20 digit phone format checking), positive integer quantity ranges (1–1000), and refund amount bounds.
 - **Database & Service Layer Race-Condition Safety**: Enforced duplicate live request checks in the service layer (`findLiveRequestByOrderItem`) as well as a partial unique index in PostgreSQL (`requests_one_live_order_item_idx`).
@@ -111,9 +111,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## What Is Done vs. What Is Left
+## Project Status
 
-### Done
+### Implemented
 - Server-side enforcement of all 5 core business rules.
 - Server-side searching, filtering by status/reason, sorting, and pagination.
 - Full UI for raising requests, viewing request details, adding notes, transitioning status, and editing/removing requests.
@@ -121,20 +121,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - 30 seed records with notes across all statuses and reasons.
 - Zero TypeScript and ESLint warnings/errors.
 
-### Left / Future Work
+### Potential Extensions
 - CSV export for return request reports.
 - Automated email notifications sent to customers upon status changes or approvals.
 - Visual analytics dashboard showing return reason distributions.
 
 ---
 
-## Assumptions Made
+## Design Assumptions
 - `refund_amount` is provided and stored as a positive integer (cents/units).
 - Customer contact must be a valid email or phone number format.
 - Text fields (`customerName`, `customerContact`, `orderNumber`, `item`) have a max length limit of 100 characters.
 
 ---
-
-## Time Spent
-Approximately **8 to 10 hours** total spent on schema design, backend routes, business rules enforcement, UI implementation, seed data, and testing.
-
